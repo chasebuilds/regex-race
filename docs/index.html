@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>regex-race: catch catastrophic backtracking</title>
+<meta name="description" content="Type a regular expression and watch it race. regex-race finds exponential and polynomial backtracking (ReDoS) with static analysis on an NFA, builds the attack string, times it in a Web Worker it can kill, and races a verified safe rewrite next to it.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="regex-race: catch catastrophic backtracking">
+<meta property="og:description" content="Static ReDoS analysis on an NFA, a synthesized attack string, a killable timing race, and verified safe rewrites. Python CLI and an in-browser playground.">
+<meta property="og:url" content="https://chasebuilds.github.io/regex-race/">
+<meta property="og:image" content="https://chasebuilds.github.io/regex-race/media/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="regex-race: catch catastrophic backtracking">
+<meta name="twitter:description" content="Static ReDoS analysis on an NFA, a synthesized attack string, a killable timing race, and verified safe rewrites.">
+<meta name="twitter:image" content="https://chasebuilds.github.io/regex-race/media/og.png">
+<link rel="canonical" href="https://chasebuilds.github.io/regex-race/">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="stylesheet" href="style.css">
+<script>
+try { const t = localStorage.getItem("rr-theme"); if (t === "light" || t === "dark") document.documentElement.dataset.theme = t; } catch (e) { /* storage blocked */ }
+</script>
+</head>
+<body>
+<div class="room" aria-hidden="true"><i class="panel"></i><i class="watch"></i><i class="shelf"></i><i class="window"></i><i class="lamp"></i><i class="plant"></i><i class="rug"></i></div>
+<div class="app">
+  <header class="bar glass">
+    <a class="brand" href="#play" aria-label="regex-race home">
+      <svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="#2a2019"/><rect x="14" y="3.5" width="4" height="3" rx="1" fill="#fbf5ee"/><circle cx="16" cy="18" r="9.5" fill="none" stroke="#fbf5ee" stroke-width="2.2"/><path d="M16 18l5-5" stroke="#c8553d" stroke-width="2.6" stroke-linecap="round"/><circle cx="16" cy="18" r="1.8" fill="#c8553d"/></svg>
+      <span>regex-race</span>
+    </a>
+    <div class="mid"><span class="orb" aria-hidden="true"></span><span id="mid">Catastrophic backtracking, caught before it ships</span></div>
+    <span class="chip hide-sm num" id="parity">JS and Python analyzers: checking</span>
+    <a class="chip hide-sm" href="https://github.com/chasebuilds/regex-race">GitHub</a>
+    <button class="iconbtn" id="theme" type="button" aria-label="Switch light and dark theme"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg></button>
+  </header>
+  <main class="stage glass" id="stage">
+    <noscript><p>The playground needs JavaScript. The command line tool does not: see the README on GitHub.</p></noscript>
+  </main>
+</div>
+<nav class="dock glass" aria-label="Views">
+  <button type="button" data-view="play">Playground</button>
+  <button type="button" data-view="corpus">Corpus</button>
+  <button type="button" data-view="how">How it works</button>
+</nav>
+<div class="toast" id="toast" role="status"></div>
+<script type="module" src="js/app.js"></script>
+</body>
+</html>
