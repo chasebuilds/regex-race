@@ -62,7 +62,8 @@ a { color: inherit }
 .bar { display: flex; align-items: center; gap: 12px; padding: 7px 8px; border-radius: var(--r-pill) }
 .brand { display: flex; align-items: center; gap: 10px; font-weight: 650; font-size: 14px; white-space: nowrap; letter-spacing: -.01em; text-decoration: none }
 .brand svg { width: 30px; height: 30px; flex: none }
-.mid { flex: 1; min-width: 0; display: flex; align-items: center; gap: 8px; max-width: 470px; margin: 0 auto; padding: 7px 14px; border-radius: var(--r-pill); background: var(--card); font-size: 13px; color: var(--ink-2); overflow: hidden; white-space: nowrap; text-overflow: ellipsis }
+.mid { flex: 1; min-width: 0; display: flex; align-items: center; gap: 8px; max-width: 470px; margin: 0 auto; padding: 7px 14px; border-radius: var(--r-pill); background: var(--card); font-size: 13px; color: var(--ink-2); overflow: hidden; white-space: nowrap }
+#mid { min-width: 0; overflow: hidden; text-overflow: ellipsis }
 .mid .orb { flex: none; width: 12px; height: 12px; border-radius: 50%; background: radial-gradient(circle at 35% 35%, #fff, var(--me) 55%, #6b2a1c) }
 .chip { font-size: 12px; padding: 6px 12px; border-radius: var(--r-pill); background: var(--card); white-space: nowrap; color: var(--ink-2); text-decoration: none; border: 0; font-family: inherit; cursor: pointer }
 .chip:hover { color: var(--ink); background: var(--card-hi) }
