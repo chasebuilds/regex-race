@@ -561,6 +561,8 @@ stage.addEventListener('input', (e) => {
   typing = setTimeout(() => setPattern(v, true), 160);
 });
 stage.addEventListener('keydown', (e) => {
+  // a held Enter would restart the race on every auto-repeat
+  if (e.key === 'Enter' && e.repeat) { e.preventDefault(); return; }
   if (e.target.id === 'pat' && e.key === 'Enter') {
     clearTimeout(typing);
     setPattern(e.target.value, false);

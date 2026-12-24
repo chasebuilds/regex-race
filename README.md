@@ -219,7 +219,7 @@ the same report as Python for every corpus pattern.
 
 ## Tests
 
-The suite has **1559** tests, run on Ubuntu and Windows with Python 3.11 and 3.14, plus 267
+The suite has **1559** tests, run on Ubuntu and Windows with Python 3.11 and 3.14, plus 268
 `node --test` tests on Node 20 and 22. Most of the count is parametrized over the corpus, so
 here is where it comes from:
 
