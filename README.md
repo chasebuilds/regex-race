@@ -219,14 +219,14 @@ the same report as Python for every corpus pattern.
 
 ## Tests
 
-The suite has **1559** tests, run on Ubuntu and Windows with Python 3.11 and 3.14, plus 268
+The suite has **1563** tests, run on Ubuntu and Windows with Python 3.11 and 3.14, plus 268
 `node --test` tests on Node 20 and 22. Most of the count is parametrized over the corpus, so
 here is where it comes from:
 
 | file | tests | what they check |
 |---|---|---|
 | `test_corpus.py` | 425 | per entry: compiles in `re`, verdict matches the label (the 5 misses pinned), hand probe is a failing input, synthesized attack is rejected; score, schema, timing file covers every label |
-| `test_hygiene.py` | 287 | per text file: no em dash, CR, BOM, drive-letter path, home folder, unlisted URL or secret-like string; no `hash()`, only seeded `random.Random`; typed, documented, stdlib-only source |
+| `test_hygiene.py` | 291 | per text file: no em dash, CR, BOM, drive-letter path, home folder, unlisted URL or secret-like string; no `hash()`, only seeded `random.Random`; typed, documented, stdlib-only source |
 | `test_rewrite.py` | 262 | per verified rewrite: lower risk, same strings in `re` on a second seed, fast on the attack; candidate texts; branch order kept; span-changing rules flagged; seeded sampling |
 | `test_nfa.py` | 179 | simulator against `re.search` and `re.match` at every offset, on 30 patterns and every lookaround-free corpus entry; anchors, modes, budgets |
 | `test_analyze.py` | 93 | verdict, degree, culprit span, explanation and attack for 17 vulnerable and 14 safe patterns; flavors, modes, unproven notes, budget notes, severity |
