@@ -10,3 +10,7 @@ test('a held Enter does not restart the race on every auto-repeat', () => {
   assert.ok(guard > 0, 'repeat guard present');
   assert.ok(guard < body.indexOf('startRace()'), 'guard runs before the race starts');
 });
+
+test('corpus rows load on Space as well as Enter, without scrolling the page', () => {
+  assert.match(src, /\(e\.key === 'Enter' \|\| e\.key === ' '\) && e\.target\.dataset\?\.load\) \{ e\.preventDefault\(\); e\.target\.click\(\); \}/);
+});

@@ -568,7 +568,7 @@ stage.addEventListener('keydown', (e) => {
     setPattern(e.target.value, false);
     startRace();
   }
-  if (e.key === 'Enter' && e.target.dataset?.load) e.target.click();
+  if ((e.key === 'Enter' || e.key === ' ') && e.target.dataset?.load) { e.preventDefault(); e.target.click(); }
 });
 stage.addEventListener('click', (e) => {
   const b = e.target.closest('button, tr[data-load]');
