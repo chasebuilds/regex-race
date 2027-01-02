@@ -153,8 +153,9 @@ for low. This repo's own CI runs the same scan on itself.
 6. **Confirm** (`--confirm`). Each input size runs the call the pattern was analyzed for
    (`re.search`, or `re.match` and `re.fullmatch` under `--mode`) in its own
    `python -I -S` child through `subprocess.run(timeout=...)`, which kills the child at the
-   cap. The parent never runs the vulnerable pattern. The last two sizes above the noise
-   floor give a ratio per extra pump (exponential) or a log-log slope (polynomial).
+   cap. The parent never runs the vulnerable pattern. The last four sizes above the
+   noise floor give a median ratio per extra pump (exponential) or a median log-log slope
+   (polynomial), so one slow run on a busy machine does not decide the answer.
 7. **Rewrite.** Candidate fixes (flatten a nested quantifier, merge single-character
    branches into one class, drop a duplicate branch, factor a common prefix, make the loop
    possessive, drop a leading loop that a search already covers) are re-analyzed and kept
@@ -226,7 +227,7 @@ the walker finds the same match, at the same place, as V8 on the corpus.
 
 ## Tests
 
-The suite has **1575** tests, run on Ubuntu and Windows with Python 3.11 and 3.14, plus 276
+The suite has **1576** tests, run on Ubuntu and Windows with Python 3.11 and 3.14, plus 276
 `node --test` tests on Node 20 and 22. Most of the count is parametrized over the corpus, so
 here is where it comes from:
 
@@ -243,7 +244,7 @@ here is where it comes from:
 | `test_readme.py` | 49 | every number, flag, command and file this README mentions; the Actions snippet parses |
 | `test_cli.py` | 27 | exit codes, formats, `--fail-on`, `--mode`, `--confirm`, SARIF to a file, `python -m regex_race` |
 | `test_output.py` | 21 | text with caret, summary line, JSON, SARIF structure and levels, the fail gate |
-| `test_confirm.py` | 18 | real child processes: a runaway child is killed at the cap; the timed call follows the mode; the growth fit |
+| `test_confirm.py` | 19 | real child processes: a runaway child is killed at the cap; the timed call follows the mode; the growth fit |
 | `test_fixtures.py` | 4 | the files the browser and the JS tests read are regenerated from the current Python code |
 
 Run them:

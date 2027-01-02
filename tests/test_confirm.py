@@ -67,6 +67,16 @@ def test_fit(points, exp, growth, detail):
     assert g == growth and detail in d
 
 
+def test_fit_survives_one_slow_sample():
+    # modeled on a failed CI run: n^2 timings with the 2000 run slowed about 1.6 times.
+    noisy = pts([(250, 251, 0.231), (500, 501, 0.913), (1000, 1001, 3.65),
+                 (2000, 2001, 23.767), (4000, 4001, 57.75)])
+    assert fit(noisy, False)[0] == "polynomial"
+    # x2 per pump, with the second to last run slowed 3 times.
+    g, d = fit(pts([(16, 17, 1.0), (18, 19, 4.0), (20, 21, 48.0), (22, 23, 64.0)]), True)
+    assert g == "exponential" and "x2." in d
+
+
 def test_fit_does_not_call_slow_growth_exponential():
     # x1.09 per pump is under the 1.15 line, so the slope decides: about n^1.0.
     g, d = fit(pts([(16, 1000, 1.0), (24, 2000, 2.0)]), True)

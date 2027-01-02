@@ -11,10 +11,12 @@ from __future__ import annotations
 
 import json
 import math
+import statistics
 import subprocess
 import sys
 import time
 from dataclasses import dataclass, field
+from itertools import combinations
 
 from .analyze import Attack
 
@@ -104,21 +106,25 @@ def confirm(pattern: str, flags: int, attack: Attack, exponential: bool,
 
 
 def fit(points: list[Point], exponential: bool) -> tuple[str, str]:
-    """Classify measured growth from (pumps, ms) points above the noise floor."""
+    """Classify measured growth from (pumps, ms) points above the noise floor.
+
+    Takes the median slope over every pair of the last four such points, so one run
+    slowed by a busy machine does not decide the answer.
+    """
     usable = [p for p in points if p.ms is not None and p.ms >= 0.5]
     killed = any(p.ms is None for p in points)
     if len(usable) < 2:
         if killed:
             return "superlinear", "killed at the time cap before a fit was possible"
         return "linear", "too fast to measure: under 0.5 ms at every size"
-    a, b = usable[-2], usable[-1]
-    assert a.ms is not None and b.ms is not None
+    pairs = [(a, b, math.log((b.ms or 1.0) / (a.ms or 1.0)))
+             for a, b in combinations(usable[-4:], 2)]
     if exponential:
-        per = (b.ms / a.ms) ** (1.0 / max(1, b.pumps - a.pumps))
+        per = math.exp(statistics.median(d / max(1, b.pumps - a.pumps) for a, b, d in pairs))
         if per >= 1.15:
             note = ", then killed at the cap" if killed else ""
             return "exponential", f"x{per:.2f} per extra pump{note}"
-    slope = math.log(b.ms / a.ms) / math.log(b.length / a.length)
+    slope = statistics.median(d / math.log(b.length / a.length) for a, b, d in pairs)
     if slope >= 1.5:
         return "polynomial", f"about n^{slope:.1f}" + (", then killed at the cap" if killed else "")
     return "linear", f"about n^{slope:.1f}"
