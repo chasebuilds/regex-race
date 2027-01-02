@@ -3,6 +3,7 @@
 import { analyze, toPlain } from './analyze.js';
 import { compileJS, suggest, toJS } from './rewrite.js';
 import { parse } from './parser.js';
+import { bindWeave, setWeave, weaveHTML } from './weave.js';
 
 const $ = (s, el = document) => el.querySelector(s);
 const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
@@ -160,7 +161,7 @@ function playView() {
         <div class="seg" role="group" aria-label="Engine model"><button type="button" data-flavor="generic" aria-pressed="${state.flavor === 'generic'}">JavaScript</button><button type="button" data-flavor="python" aria-pressed="${state.flavor === 'python'}">Python re</button></div></div>
     </section>
     <div class="grid">
-      <div id="verdict">${verdictCard(rep)}</div>
+      <div class="col"><div id="verdict">${verdictCard(rep)}</div><div id="weave">${weaveHTML}</div></div>
       <section class="card race solid-read" aria-label="Timing race">
         <div class="row between"><h2>Race: match time vs input length</h2>
           <div class="row"><div class="seg" role="group" aria-label="Time cap">${[250, 1000, 3000].map((c) => `<button type="button" data-cap="${c}" aria-pressed="${state.cap === c}">${c < 1000 ? c + ' ms' : c / 1000 + ' s'}</button>`).join('')}</div>
@@ -246,6 +247,7 @@ function show(name, keepHash) {
   if (state.view === 'play') {
     drawChart();
     drawScore();
+    drawWeave();
   }
   if (state.view === 'corpus' && !state.corpus) loadCorpus();
 }
@@ -259,7 +261,17 @@ function refreshPlay() {
   $('#rewrites').innerHTML = rewritesHTML(rep);
   document.querySelectorAll('.ex').forEach((b) => b.classList.toggle('on', EXAMPLES[+b.dataset.ex].p === state.pattern));
   $('#mid').textContent = rep.verdict === 'error' ? 'That pattern does not parse yet' : `/${state.pattern}/ is ${rep.verdict === 'safe' ? 'linear' : rep.complexity} on a failing input`;
+  drawWeave();
 }
+
+// the same attack the race sends, short enough to watch
+function drawWeave() {
+  const rep = state.rep;
+  const ok = rep && rep.verdict !== 'error';
+  $('#weave').hidden = !ok;
+  setWeave(ok ? { pattern: rep.pattern, flags: flagStr(), attack: plainAttack(laneSpec(rep).attack), fix: rep.rewrites[0]?.pattern ?? null } : null);
+}
+const plainAttack = (a) => ({ prefix: a.prefix, pumps: a.pumps.map(([p, g]) => [p, g]), suffix: a.suffix });
 
 // ---- race -------------------------------------------------------------------------------
 
@@ -396,7 +408,7 @@ function frame() {
 }
 
 let W = 640; // narrowed on phones so the tick labels stay readable
-const H = 260;
+let H = 260; // taller on wide screens, where the cards beside it need the height
 const PAD = { l: 52, r: 18, t: 16, b: 34 };
 const YMIN = 0.001;
 
@@ -411,8 +423,10 @@ function drawChart() {
   const svg = $('#chart');
   if (!svg) return;
   const w = svg.clientWidth < 520 ? 330 : 640;
-  if (w !== W || !svg.dataset.w) {
+  const h = innerWidth > 900 ? 430 : 260;
+  if (w !== W || h !== H || !svg.dataset.w) {
     W = w;
+    H = h;
     svg.dataset.w = w;
     svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
   }
@@ -627,6 +641,7 @@ stage.addEventListener('pointerleave', () => {
   if (sh && state.rep) sh.innerHTML = shown(state.rep);
 });
 
+bindWeave(stage);
 document.querySelectorAll('.dock button').forEach((b) => b.addEventListener('click', () => show(b.dataset.view)));
 addEventListener('hashchange', () => show(location.hash.slice(1), true));
 $('#theme').addEventListener('click', () => {

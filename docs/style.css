@@ -134,6 +134,27 @@ h2 { margin: 0; font-size: 12px; font-weight: 600; text-transform: uppercase; le
 .attack .op { color: var(--ink-3) }
 .notes { margin: 0; padding-left: 18px; font-size: 12.5px; color: var(--ink-2) }
 
+/* every way it tries */
+.col { display: flex; flex-direction: column; gap: 14px; min-width: 0 }
+#weave { flex: 1; display: flex }
+#weave[hidden] { display: none }
+.weave { flex: 1; min-width: 0; padding: 16px 18px 14px; display: flex; flex-direction: column; gap: 10px }
+.row.tight { gap: 6px }
+.btn.small { padding: 6px 12px; font-size: 12px; min-height: 30px }
+.btn:disabled { opacity: .4; cursor: default; filter: none; transform: none }
+.cells { display: grid; grid-template-columns: repeat(var(--n, 1), minmax(0, 1fr)) }
+.cells i { font: 600 clamp(11px, 1.3vw, 15px)/30px var(--f-num); text-align: center; height: 30px; background: color-mix(in srgb, var(--c) 20%, transparent); color: var(--ink); overflow: hidden; border-block: 1.5px solid var(--c); padding: 0 }
+.cells i.s { border-left: 1.5px solid var(--c); border-radius: 9px 0 0 9px; margin-left: 1px }
+.cells i.e { border-right: 1.5px solid var(--c); border-radius: 0 9px 9px 0; margin-right: 1px }
+.cells i.s.e { border-radius: 9px }
+.cells i.off { background: none; border-color: transparent; color: var(--ink-3) }
+.cells i, #wText { line-height: 27px }
+#wCanvas { width: 100%; height: 190px; flex: 1 0 190px; display: block; border-radius: 8px; cursor: ns-resize; touch-action: pan-y }
+#wRange { width: 100%; margin: 0; accent-color: var(--me) }
+.verdict p.wtext, .wtext { margin: 0; font-size: 13.5px; color: var(--ink-2); min-height: 27px }
+.wtext b { color: var(--ink); font-family: var(--f-num); font-weight: 600 }
+.wtext .good { color: var(--good) }
+
 /* race chart */
 .race { padding: 16px 18px 12px; display: flex; flex-direction: column; gap: 10px }
 .chart { width: 100%; height: auto; display: block; overflow: visible }
@@ -223,7 +244,7 @@ button:focus-visible, a:focus-visible, input:focus-visible, [tabindex]:focus-vis
 .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0) }
 
 @media (prefers-reduced-motion: reduce) { .view, .show .bad, .chart .head-dot, .room .watch::after { animation: none } }
-@media (max-width: 900px) { .grid { grid-template-columns: minmax(0, 1fr) } .tiles { grid-template-columns: repeat(2, minmax(0, 1fr)) } .bar .chip.hide-sm { display: none } }
+@media (max-width: 900px) { .grid { grid-template-columns: minmax(0, 1fr) } .col { display: contents } #verdict { order: 1 } .race { order: 2 } #weave { order: 3 } .tiles { grid-template-columns: repeat(2, minmax(0, 1fr)) } .bar .chip.hide-sm { display: none } }
 @media (max-width: 560px) {
   .brand span { display: none }
   .mid { font-size: 12px }

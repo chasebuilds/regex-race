@@ -164,10 +164,17 @@ for low. This repo's own CI runs the same scan on itself.
    for a test, wrong inside `re.sub`), and flattening a nested loop can change what a
    capture group holds. The rewrite's explanation says so when it applies.
 
-The browser playground is a line-for-line JavaScript port in [`docs/js/`](docs/js/). It
-runs the attack in a Web Worker and terminates the worker at the time cap, which is the
+The browser playground's analyzer is a line-for-line JavaScript port in
+[`docs/js/`](docs/js/). It runs the attack in a Web Worker and terminates the worker at the time cap, which is the
 only way to stop a runaway `RegExp` in a page. `node --test` checks that the port produces
 the same report as Python for every corpus pattern.
+
+**Every way it tries** (browser only) plays the backtracking back. `walk.js` is a small
+backtracking matcher that records how it cut the text each time it hit a dead end; each way
+is one row, each colour one block, so a nested loop weaves a pattern that doubles with every
+repeat you add. Drag over the rows to see any single way. The count is of distinct
+consecutive readings, not engine steps, and real engines skip some of them. Tests check that
+the walker finds the same match, at the same place, as V8 on the corpus.
 
 ## Definitions
 
@@ -219,14 +226,14 @@ the same report as Python for every corpus pattern.
 
 ## Tests
 
-The suite has **1563** tests, run on Ubuntu and Windows with Python 3.11 and 3.14, plus 269
+The suite has **1575** tests, run on Ubuntu and Windows with Python 3.11 and 3.14, plus 276
 `node --test` tests on Node 20 and 22. Most of the count is parametrized over the corpus, so
 here is where it comes from:
 
 | file | tests | what they check |
 |---|---|---|
 | `test_corpus.py` | 425 | per entry: compiles in `re`, verdict matches the label (the 5 misses pinned), hand probe is a failing input, synthesized attack is rejected; score, schema, timing file covers every label |
-| `test_hygiene.py` | 291 | per text file: no em dash, CR, BOM, drive-letter path, home folder, unlisted URL or secret-like string; no `hash()`, only seeded `random.Random`; typed, documented, stdlib-only source |
+| `test_hygiene.py` | 303 | per text file: no em dash, CR, BOM, drive-letter path, home folder, unlisted URL or secret-like string; no `hash()`, only seeded `random.Random`; typed, documented, stdlib-only source |
 | `test_rewrite.py` | 262 | per verified rewrite: lower risk, same strings in `re` on a second seed, fast on the attack; candidate texts; branch order kept; span-changing rules flagged; seeded sampling |
 | `test_nfa.py` | 179 | simulator against `re.search` and `re.match` at every offset, on 30 patterns and every lookaround-free corpus entry; anchors, modes, budgets |
 | `test_analyze.py` | 93 | verdict, degree, culprit span, explanation and attack for 17 vulnerable and 14 safe patterns; flavors, modes, unproven notes, budget notes, severity |
